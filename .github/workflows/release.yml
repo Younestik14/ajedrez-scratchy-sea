@@ -1,0 +1,36 @@
+# Compila los .exe de Windows en un Windows real y los publica como descarga (Releases) al subir una etiqueta vX.Y.Z.
+name: Publicar versión
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24', cache: false }
+      - run: npm ci
+      - name: Versión escritorio (exe portable + instalador)
+        run: npx electron-builder --win portable nsis --x64 --publish never
+      - name: Versión navegador (localhost en Chrome)
+        shell: bash
+        run: sh tools/web/build.sh
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', '1.3.0') }}
+          name: Ajedrez Scratchy SEA ${{ github.ref_type == 'tag' && github.ref_name || 'v1.3.0' }}
+          body: |
+            ## Descargas
+            - **…-navegador.exe** (12 MB): abre el juego en Chrome en http://localhost:8765. Deja abierta la ventanita mientras juegas.
+            - **…-x64.exe**: versión de escritorio en un solo archivo, sin instalar.
+            - **…Setup….exe**: instalador clásico (acceso directo en el escritorio y en el menú Inicio).
+
+            Si Windows SmartScreen avisa (el exe no está firmado): *Más información* → *Ejecutar de todas formas*.
+          files: dist/*.exe
