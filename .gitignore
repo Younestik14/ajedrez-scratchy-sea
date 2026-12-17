@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Recortes de fotos de personas reales y retratos derivados: no se publican (la app usa los chibis).
+assets/characters/*.png
+assets/characters/3d/

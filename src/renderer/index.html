@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; script-src 'self' app: 'wasm-unsafe-eval'; worker-src 'self' app:; img-src 'self' app: data:; style-src 'self' app: 'unsafe-inline'">
+  <title>Ajedrez Scratchy SEA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- MENÚ -->
+  <section id="menu" class="screen">
+    <div class="hero">
+      <img class="hero-img" src="/assets/characters/chibi/dani.svg" alt="Dani">
+      <div>
+        <h1>Ajedrez <span>Scratchy SEA</span></h1>
+        <p class="sub">Aprende ajedrez jugando contra la clase. Dani te enseña aperturas, gambitos y trucos.</p>
+        <p class="elo">Tu Elo: <b id="menu-elo">800</b></p>
+      </div>
+    </div>
+    <div class="menu-buttons">
+      <button class="big" data-go="setup" data-mode="normal"><span class="ico" data-icon="play"></span>Jugar contra el bot<small>El tutor avisa de tus blunders y te enseña aperturas</small></button>
+      <button class="big alt" data-go="setup" data-mode="entreno"><span class="ico" data-icon="percent"></span>Modo entrenamiento<small>Las mejores jugadas con % de victoria en cada turno</small></button>
+      <button class="big ghost" data-go="settings"><span class="ico" data-icon="brush"></span>Skins y tablero<small>Cambia las piezas y los colores</small></button>
+    </div>
+    <div class="cast" id="cast"></div>
+  </section>
+
+  <!-- CONFIGURAR PARTIDA -->
+  <section id="setup" class="screen hidden">
+    <button class="back" data-go="menu"><span class="ico" data-icon="back"></span>Volver</button>
+    <h2 id="setup-title">Jugar contra el bot</h2>
+    <div class="diff-cards">
+      <label class="card">
+        <input type="radio" name="diff" value="adaptive" checked>
+        <h3><span class="ico" data-icon="adapt"></span>Se adapta a tu nivel</h3>
+        <p>El bot elige el rival según tu Elo, que sube o baja con cada partida.</p>
+        <p class="pick" id="adaptive-pick"></p>
+      </label>
+      <label class="card">
+        <input type="radio" name="diff" value="manual">
+        <h3><span class="ico" data-icon="slider"></span>Elige tú la dificultad</h3>
+        <input type="range" id="level" min="1" max="20" value="5">
+        <p class="pick" id="manual-pick"></p>
+      </label>
+    </div>
+    <div class="rival-preview"><img id="rival-img" alt=""><div><b id="rival-name"></b><span id="rival-hello"></span></div></div>
+    <div class="colors">
+      <span>Jugar con:</span>
+      <label><input type="radio" name="color" value="w" checked> Blancas</label>
+      <label><input type="radio" name="color" value="random"> Aleatorio</label>
+      <label><input type="radio" name="color" value="b"> Negras</label>
+    </div>
+    <button class="big start" id="start-btn"><span class="ico" data-icon="play"></span>Empezar</button>
+  </section>
+
+  <!-- AJUSTES / SKINS -->
+  <section id="settings" class="screen hidden">
+    <button class="back" data-go="menu"><span class="ico" data-icon="back"></span>Volver</button>
+    <h2>Skins de piezas</h2>
+    <div class="options" id="piece-options"></div>
+    <h2>Tablero</h2>
+    <div class="options" id="board-options"></div>
+  </section>
+
+  <!-- PARTIDA -->
+  <section id="game" class="screen hidden">
+    <div class="game-layout">
+      <div class="eval" id="eval-bar"><div class="eval-fill" id="eval-fill"></div><span id="eval-text">50%</span></div>
+      <div id="board"></div>
+      <aside class="panel">
+        <div class="rival"><img id="g-rival-img" alt=""><div><b id="g-rival-name"></b><small id="g-rival-level"></small></div><span class="tag" id="g-mode"></span></div>
+        <div class="opening" id="g-opening">Apertura: —</div>
+        <div class="training" id="g-training"><h4>Mejores jugadas ahora</h4><ol id="g-training-list"></ol></div>
+        <div class="coach"><img id="g-coach-img" alt="Dani"><div class="feed" id="g-feed"></div></div>
+        <div class="moves" id="g-moves"></div>
+        <div class="actions">
+          <button id="g-hint"><span class="ico" data-icon="bulb"></span>Pista</button>
+          <button id="g-undo"><span class="ico" data-icon="undo"></span>Deshacer</button>
+          <button id="g-resign"><span class="ico" data-icon="flag"></span>Rendirse</button>
+          <button id="g-exit"><span class="ico" data-icon="home"></span>Menú</button>
+        </div>
+      </aside>
+    </div>
+    <div class="modal hidden" id="g-result"><div class="modal-box"><h2 class="res-title"></h2><div class="res-body"></div>
+      <div class="actions"><button id="g-again" class="primary">Otra partida</button><button id="g-menu">Menú</button></div></div></div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

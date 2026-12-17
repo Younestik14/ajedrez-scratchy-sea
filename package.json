@@ -1,0 +1,65 @@
+{
+  "name": "ajedrez-scratchy-sea",
+  "version": "1.3.0",
+  "description": "App didáctica de ajedrez contra Stockfish con los personajes de Scratchy SEA",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "dist": "electron-builder --win portable nsis zip --x64",
+    "dist:exe": "electron-builder --win portable --x64",
+    "dist:web": "sh tools/web/build.sh"
+  },
+  "author": "Younes",
+  "license": "GPL-3.0",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "productName": "Ajedrez Scratchy SEA",
+  "build": {
+    "appId": "sea.scratchy.ajedrez",
+    "productName": "Ajedrez Scratchy SEA",
+    "copyright": "Younes · Scratchy SEA",
+    "files": [
+      "src/**",
+      "assets/**",
+      "build/icon.png",
+      "node_modules/chess.js/dist/esm/**",
+      "node_modules/stockfish/bin/stockfish-19-lite-single.*",
+      "node_modules/stockfish/Copying.txt",
+      "CREDITOS.md",
+      "package.json",
+      "!node_modules/stockfish/bin/stockfish-19.*",
+      "!node_modules/stockfish/bin/stockfish-19-single.*",
+      "!node_modules/stockfish/bin/stockfish-19-lite.*",
+      "!node_modules/stockfish/bin/stockfish-19-asm.js",
+      "!node_modules/stockfish/scripts/**",
+      "!node_modules/chess.js/dist/cjs/**",
+      "!node_modules/chess.js/src/**"
+    ],
+    "asar": false,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "portable",
+        "nsis",
+        "zip"
+      ],
+      "legalTrademarks": "Scratchy SEA",
+      "artifactName": "Ajedrez-Scratchy-SEA-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Ajedrez Scratchy SEA",
+      "artifactName": "Ajedrez-Scratchy-SEA-Setup-${version}.exe"
+    }
+  }
+}
